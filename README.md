@@ -1,8 +1,10 @@
-# Silkworm（蚕）
+# Silkworm（蚕）— 开屏广告自动跳过 & 广告屏蔽工具
 
-轻量、工具中立的双端开屏广告跳过与拦截辅助工具：
-- **Android 主力端（Kotlin + Jetpack Compose）**：基于系统无障碍服务（`AccessibilityService`）在应用启动时间窗内自动识别并点击“跳过”，实测标准 5 秒开屏广告 **~320 ms 秒跳**。
+轻量、开源、工具中立的双端 **开屏广告跳过 / 自动跳过启动页 / 本地广告屏蔽** 工具（Android 无障碍自动跳过 + iOS 本地 DNS 广告拦截）：
+- **Android 主力端（Kotlin + Jetpack Compose）**：基于系统无障碍服务（`AccessibilityService`）在应用启动时间窗内自动识别并点击“跳过”，无需 Root，支持自定义 JSON 规则、防误触过滤与应用白名单，实测标准 5 秒开屏广告 **~320 ms 秒跳**。
 - **iOS 辅助端（Swift + SwiftUI + NetworkExtension）**：基于本地轻量 DNS 过滤隧道拦截移动端广告联盟域名请求，支持 `mmap` 低内存索引、规则热重载与代理规则导出。
+
+> **Keywords / 关键词**：开屏广告跳过、自动跳过开屏广告、开屏广告屏蔽、安卓去广告、无障碍自动点击跳过、iOS 广告拦截、DNS 广告过滤、Android Splash Ad Skipper、Auto Skip Ads、AccessibilityService、NetworkExtension、Ad Blocker。
 
 ---
 
@@ -13,16 +15,17 @@
 
 ---
 
-## 📦 下载安装（Android 安装包）
+## 📦 下载安装（Android & iOS 安装包）
 
 前往右侧 **[Releases（v0.1.0）](https://github.com/ThereisnoholidayonFriday/silkworm/releases/tag/v0.1.0)** 直接下载安装包：
 
 | 安装包 | 说明 | 适用系统 |
 | :--- | :--- | :--- |
-| **`Silkworm-v0.1.0-android.apk`** | **Silkworm 主程序**（一键大按钮 + 通用启发式跳过 + 自定义 JSON 规则 + 白名单） | Android 8.0 及以上（已适配 Android 15 / 16） |
-| **`Silkworm-v0.1.0-demo-splash-test.apk`** | **开屏广告测试靶场（可选）**，包含标准 5s 开屏与强对抗手势降级测试页，方便安装后立刻验证跳过效果 | Android 8.0 及以上 |
+| **[`Silkworm-v0.1.0-android.apk`](https://github.com/ThereisnoholidayonFriday/silkworm/releases/download/v0.1.0/Silkworm-v0.1.0-android.apk)** | **Android 主程序**（一键大按钮 + 通用启发式跳过 + 自定义 JSON 规则 + 白名单） | Android 8.0 及以上（已适配 Android 15 / 16） |
+| **[`Silkworm-v0.1.0-demo-splash-test.apk`](https://github.com/ThereisnoholidayonFriday/silkworm/releases/download/v0.1.0/Silkworm-v0.1.0-demo-splash-test.apk)** | **Android 开屏广告测试靶场（可选）**，包含标准 5s 开屏与强对抗手势降级测试页，安装后可立刻验证跳过效果 | Android 8.0 及以上 |
+| **[`Silkworm-v0.1.0-ios-unsigned.ipa`](https://github.com/ThereisnoholidayonFriday/silkworm/releases/download/v0.1.0/Silkworm-v0.1.0-ios-unsigned.ipa)** | **iOS 未签名安装包（GitHub macOS Xcode 云端实编）**，内含主 App 与 `DnsTunnelExtension` | iOS 16.0+（需使用付费开发者证书重签，或通过巨魔商店 TrollStore 安装） |
 
-> **iOS 安装说明**：受 Apple 签名机制限制，GitHub 不提供未签名 `.ipa` 直装包；请参考下方「iOS 使用与打包指南」在 macOS + Xcode 中签名安装。
+> **iOS 签名提示**：由于使用了 `NetworkExtension` 本地 DNS 隧道权限，免费个人 Apple ID 无法签出该权限；如需普通 iPhone 直接安装，请使用付费 Apple Developer 账号重签 / TestFlight，或使用支持该权限的巨魔商店（TrollStore）。
 
 ---
 
