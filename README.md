@@ -6,6 +6,13 @@
 
 ---
 
+## 🎬 效果演示视频
+
+- 在线查看（GitHub 预览）：[docs/assets/silkworm-demo.mp4](docs/assets/silkworm-demo.mp4)
+- 直接播放 / 下载：[silkworm-demo.mp4（Release v0.1.0）](https://github.com/ThereisnoholidayonFriday/silkworm/releases/download/v0.1.0/silkworm-demo.mp4)
+
+---
+
 ## 📦 下载安装（Android 安装包）
 
 前往右侧 **[Releases（v0.1.0）](https://github.com/ThereisnoholidayonFriday/silkworm/releases/tag/v0.1.0)** 直接下载安装包：
