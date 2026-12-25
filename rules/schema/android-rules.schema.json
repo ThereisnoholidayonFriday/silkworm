@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silkworm.dev/schemas/android-rules.schema.json",
+  "title": "Silkworm Android Rule Subscription",
+  "type": "object",
+  "required": ["id", "name", "version", "apps"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "author": { "type": "string" },
+    "globalDefaults": {
+      "type": "object",
+      "properties": {
+        "splashWindowMs": { "type": "integer", "minimum": 1000, "maximum": 15000 },
+        "actionCdMs": { "type": "integer", "minimum": 200, "maximum": 5000 },
+        "maxTriggersPerLaunch": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["packageName", "rules"],
+        "properties": {
+          "packageName": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean", "default": true },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "matchType"],
+              "properties": {
+                "key": { "type": "string" },
+                "name": { "type": "string" },
+                "enabled": { "type": "boolean", "default": true },
+                "activityIds": { "type": "array", "items": { "type": "string" } },
+                "matchType": { "type": "string", "enum": ["NODE", "COORDINATE"] },
+                "viewId": { "type": "string" },
+                "textRegex": { "type": "string" },
+                "descRegex": { "type": "string" },
+                "maxTextLength": { "type": "integer", "minimum": 1, "maximum": 40 },
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "minX": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "maxX": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "minY": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "maxY": { "type": "number", "minimum": 0, "maximum": 1 }
+                  }
+                },
+                "coordinate": {
+                  "type": "object",
+                  "required": ["xRatio", "yRatio"],
+                  "properties": {
+                    "xRatio": { "type": "number", "minimum": 0, "maximum": 1 },
+                    "yRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+                  }
+                },
+                "clickMode": {
+                  "type": "string",
+                  "enum": ["NODE_ONLY", "GESTURE_ONLY", "AUTO_FALLBACK_GESTURE"]
+                },
+                "delayMs": { "type": "integer", "minimum": 0, "maximum": 3000 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

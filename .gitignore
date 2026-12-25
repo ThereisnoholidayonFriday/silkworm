@@ -1,0 +1,22 @@
+# Gradle & Android
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.cxx/
+*.keystore
+*.jks
+!debug.keystore
+
+# iOS (Reserved for Phase 3)
+ios/build/
+ios/DerivedData/
+*.xcuserdata
+*.xcscmblueprint
+
+# OS / Editor
+Thumbs.db
+.vscode/

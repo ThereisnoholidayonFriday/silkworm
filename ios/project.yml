@@ -1,0 +1,75 @@
+name: Silkworm
+options:
+  bundleIdPrefix: com.silkworm
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # 在 macOS Xcode 中替换为你的 Apple Developer Team ID
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  SharedCore:
+    path: SharedCore
+
+targets:
+  SilkwormApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: SilkwormApp
+    info:
+      path: SilkwormApp/Info.plist
+      properties:
+        CFBundleDisplayName: Silkworm
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: SilkwormApp/SilkwormApp.entitlements
+      properties:
+        com.apple.developer.networking.networkextension:
+          - packet-tunnel-provider
+        com.apple.security.application-groups:
+          - group.com.silkworm.ios
+    dependencies:
+      - package: SharedCore
+      - target: DnsTunnelExtension
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silkworm.ios
+
+  DnsTunnelExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DnsTunnelExtension
+    info:
+      path: DnsTunnelExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Silkworm DNS Tunnel
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    entitlements:
+      path: DnsTunnelExtension/DnsTunnelExtension.entitlements
+      properties:
+        com.apple.developer.networking.networkextension:
+          - packet-tunnel-provider
+        com.apple.security.application-groups:
+          - group.com.silkworm.ios
+    dependencies:
+      - package: SharedCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.silkworm.ios.dns-tunnel
+        APPLICATION_EXTENSION_API_ONLY: YES

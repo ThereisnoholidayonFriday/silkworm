@@ -1,0 +1,49 @@
+{
+  "id": "silkworm-sample-rules",
+  "name": "Silkworm 示例规则集",
+  "version": 1,
+  "author": "Silkworm",
+  "globalDefaults": {
+    "splashWindowMs": 5000,
+    "actionCdMs": 800,
+    "maxTriggersPerLaunch": 2
+  },
+  "apps": [
+    {
+      "packageName": "com.example.demoapp",
+      "name": "示例应用（节点匹配）",
+      "enabled": true,
+      "rules": [
+        {
+          "key": "demo_splash_node",
+          "name": "开屏右上角跳过按钮",
+          "enabled": true,
+          "activityIds": [".SplashActivity", ".ui.WelcomeActivity"],
+          "matchType": "NODE",
+          "viewId": "com.example.demoapp:id/btn_skip",
+          "textRegex": "^(\\d+\\s*[s秒]?\\s*)?(跳过|Skip).*$",
+          "maxTextLength": 10,
+          "region": { "minX": 0.5, "maxX": 1.0, "minY": 0.0, "maxY": 0.25 },
+          "clickMode": "AUTO_FALLBACK_GESTURE"
+        }
+      ]
+    },
+    {
+      "packageName": "com.example.canvasgame",
+      "name": "示例应用（坐标兜底）",
+      "enabled": true,
+      "rules": [
+        {
+          "key": "demo_canvas_coord",
+          "name": "自绘开屏右上角坐标点击",
+          "enabled": true,
+          "activityIds": ["com.example.canvasgame.LaunchActivity"],
+          "matchType": "COORDINATE",
+          "coordinate": { "xRatio": 0.88, "yRatio": 0.09 },
+          "clickMode": "GESTURE_ONLY",
+          "delayMs": 300
+        }
+      ]
+    }
+  ]
+}

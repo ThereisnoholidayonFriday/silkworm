@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Silkworm</string>
+    <string name="accessibility_service_label">Silkworm 自动跳过辅助</string>
+    <string name="accessibility_service_description">用于在应用启动开屏时间窗内，自动识别并点击“跳过”类控件，提升启动效率。所有检测均在本地完成，不上传屏幕内容。</string>
+    <string name="tile_label">Silkworm 跳过</string>
+</resources>

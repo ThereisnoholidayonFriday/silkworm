@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://silkworm.dev/schemas/ios-dns-rules.schema.json",
+  "title": "Silkworm iOS DNS Rule Subscription",
+  "type": "object",
+  "required": ["id", "name", "version", "rules"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "author": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["domain", "match"],
+        "properties": {
+          "domain": { "type": "string", "minLength": 3 },
+          "match": { "type": "string", "enum": ["EXACT", "SUFFIX"] },
+          "category": { "type": "string" },
+          "enabled": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  }
+}

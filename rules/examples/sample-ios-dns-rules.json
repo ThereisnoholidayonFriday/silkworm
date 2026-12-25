@@ -1,0 +1,11 @@
+{
+  "id": "silkworm-ios-sample-dns",
+  "name": "Silkworm 示例移动端广告追踪域名集",
+  "version": 1,
+  "author": "Silkworm",
+  "rules": [
+    { "domain": "ads.example.com", "match": "SUFFIX", "category": "demo", "enabled": true },
+    { "domain": "splash-ad.example.net", "match": "EXACT", "category": "demo", "enabled": true },
+    { "domain": "tracker.example.org", "match": "SUFFIX", "category": "privacy", "enabled": true }
+  ]
+}
