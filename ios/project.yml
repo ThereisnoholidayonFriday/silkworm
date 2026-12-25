@@ -23,6 +23,7 @@ targets:
   SilkwormApp:
     type: application
     platform: iOS
+    scheme: {}
     sources:
       - path: SilkwormApp
     info:

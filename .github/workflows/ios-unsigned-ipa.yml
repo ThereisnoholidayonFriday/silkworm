@@ -1,0 +1,97 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "上传到指定 Release Tag（留空则仅保存为 Actions Artifact）"
+        required: false
+        default: "v0.1.0"
+        type: string
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-unsigned-ipa.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode and Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run SharedCore Swift unit tests
+        working-directory: ios/SharedCore
+        run: swift test --verbose
+
+      - name: Install XcodeGen and generate Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build unsigned Release iOS app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project Silkworm.xcodeproj \
+            -scheme SilkwormApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Package unsigned IPA
+        id: package
+        working-directory: ios
+        run: |
+          TAG="${{ inputs.release_tag || 'v0.1.0' }}"
+          IPA_NAME="Silkworm-${TAG}-ios-unsigned.ipa"
+          APP_PATH="build/Build/Products/Release-iphoneos/SilkwormApp.app"
+
+          test -d "$APP_PATH"
+          echo "=== App bundle contents ==="
+          ls -la "$APP_PATH"
+          ls -la "$APP_PATH/PlugIns" || true
+
+          rm -rf Payload "$IPA_NAME"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -9 "$IPA_NAME" Payload
+          ls -lh "$IPA_NAME"
+
+          echo "ipa_name=$IPA_NAME" >> "$GITHUB_OUTPUT"
+          echo "ipa_path=ios/$IPA_NAME" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.ipa_name }}
+          path: ${{ steps.package.outputs.ipa_path }}
+
+      - name: Upload unsigned IPA to GitHub Release
+        if: ${{ inputs.release_tag != '' || github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.package.outputs.release_tag }}"
+          IPA_PATH="${{ steps.package.outputs.ipa_path }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA_PATH" --clobber
+          else
+            echo "Release $TAG not found; skipped release upload."
+          fi
