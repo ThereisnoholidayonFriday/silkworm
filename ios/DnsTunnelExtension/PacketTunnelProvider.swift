@@ -14,7 +14,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private let workQueue = DispatchQueue(label: "com.silkworm.ios.dns.worker", qos: .userInitiated)
     private let logQueue = DispatchQueue(label: "com.silkworm.ios.dns.logger", qos: .utility)
 
-    private var upstreamHost: NWEndpoint.Host = NWEndpoint.Host("223.5.5.5")
+    private var upstreamHost: Network.NWEndpoint.Host = Network.NWEndpoint.Host("223.5.5.5")
     private var isRunning = false
 
     override func startTunnel(
@@ -73,7 +73,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private func reloadRulesAndSettings() {
         let current = store.loadSettings()
         let hostStr = current.upstreamDns.trimmingCharacters(in: .whitespacesAndNewlines)
-        upstreamHost = NWEndpoint.Host(hostStr.isEmpty ? "223.5.5.5" : hostStr)
+        upstreamHost = Network.NWEndpoint.Host(hostStr.isEmpty ? "223.5.5.5" : hostStr)
 
         if FileManager.default.fileExists(atPath: store.compiledIndexURL.path) {
             try? matcher.load(fromFileURL: store.compiledIndexURL)
@@ -127,8 +127,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 
     private func forwardToUpstream(query: ParsedDnsQuery) {
-        let endpoint = NWEndpoint.hostPort(host: upstreamHost, port: 53)
-        let connection = NWConnection(to: endpoint, using: .udp)
+        let endpoint = Network.NWEndpoint.hostPort(host: upstreamHost, port: 53)
+        let connection = Network.NWConnection(to: endpoint, using: .udp)
         var completed = false
 
         let finish: () -> Void = {
@@ -142,7 +142,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             finish()
         }
 
-        connection.stateUpdateHandler = { [weak self] state in
+        connection.stateUpdateHandler = { [weak self] (state: Network.NWConnection.State) in
             guard let self else {
                 finish()
                 return
